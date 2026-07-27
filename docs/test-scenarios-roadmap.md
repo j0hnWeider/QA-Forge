@@ -982,6 +982,4 @@ src/
 | UI-104 | Login error_user | 🟡 | 1h |
 | UI-109 | Carrinho Múltiplos Itens | 🟡<execute_command>
 <command>
-cd c:/Users/john.weider/Desktop/QA_Forge; mkdir docs
-</command>
-</execute_command>
+
