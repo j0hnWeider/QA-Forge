@@ -1,8 +1,7 @@
 # 🧪 QA Forge — Roadmap de Cenários de Teste
 
 > **Documento:** Plano estratégico de evolução de testes  
-> **Autor:** Engenharia de Qualidade  
-> **Data:** 2025  
+> **Data:** 2026  
 > **Versão:** 1.0  
 > **Status:** Proposto
 
