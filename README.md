@@ -3,33 +3,39 @@
   <br><br>
 </div>
 
-<div align="center">
-
 # QA Forge
 
-**Laboratório de Engenharia de Qualidade**  
-API · Interface · Performance · Segurança · Contrato · CI/CD
+Automação de testes de API, interface, contrato e desempenho com TypeScript, Playwright, Pact e k6. Duas ferramentas nativas complementam os testes. O `qa-monitor` mede CPU e memória de um processo. O `qa-analyze` reúne essas amostras, métricas do k6 e logs JSONL em um relatório JSON.
 
-<p align="center">
-  <img src="https://img.shields.io/github/actions/workflow/status/j0hnWeider/quality-engineering-platform/ci-quality-gate.yml?branch=main&style=for-the-badge&label=CI%2FCD"/>
-  <img src="https://img.shields.io/github/last-commit/j0hnWeider/quality-engineering-platform?style=for-the-badge"/>
-  <img src="https://img.shields.io/github/repo-size/j0hnWeider/quality-engineering-platform?style=for-the-badge"/>
-  <img src="https://img.shields.io/github/license/j0hnWeider/quality-engineering-platform?style=for-the-badge"/>
-</p>
+[![CI nativo](https://github.com/j0hnWeider/QA-Forge/actions/workflows/native.yml/badge.svg?branch=main)](https://github.com/j0hnWeider/QA-Forge/actions/workflows/native.yml)
+[![Suíte de qualidade](https://github.com/j0hnWeider/QA-Forge/actions/workflows/ci-quality-gate.yml/badge.svg?branch=main)](https://github.com/j0hnWeider/QA-Forge/actions/workflows/ci-quality-gate.yml)
+[![Último commit](https://img.shields.io/github/last-commit/j0hnWeider/QA-Forge)](https://github.com/j0hnWeider/QA-Forge/commits/main)
+[![Tamanho do repositório](https://img.shields.io/github/repo-size/j0hnWeider/QA-Forge)](https://github.com/j0hnWeider/QA-Forge)
+[![Licença MIT](https://img.shields.io/github/license/j0hnWeider/QA-Forge)](LICENSE)
 
-<p align="center">
-  <img src="https://img.shields.io/badge/Playwright-45BA63?style=flat-square&logo=playwright&logoColor=white"/>
-  <img src="https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white"/>
-  <img src="https://img.shields.io/badge/GitHub_Actions-2088FF?style=flat-square&logo=github-actions&logoColor=white"/>
-  <img src="https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white"/>
-  <img src="https://img.shields.io/badge/OWASP_ZAP-00549E?style=flat-square"/>
-  <img src="https://img.shields.io/badge/k6-7D64FF?style=flat-square"/>
-  <img src="https://img.shields.io/badge/Pact-000000?style=flat-square&logo=pact&logoColor=white"/>
-</p>
+[Exemplo local](#exemplo-local) · [Guia das ferramentas nativas](native/README.md) · [Evidências](#evidências) · [Comandos](#comandos-principais)
 
-</div>
+## Exemplo local
 
----
+Use Linux ou Windows com CMake 3.20+, compiladores C17 e C++20 e Node.js 20+. Na primeira configuração, o CMake baixa a biblioteca JSON e confere seu SHA-256. A demonstração roda sem serviços externos, instalação de pacotes npm ou credenciais.
+
+Na raiz do repositório, compile e execute o exemplo com CTest.
+
+```sh
+cmake -S native -B dist/native -DCMAKE_BUILD_TYPE=Release
+cmake --build dist/native --config Release
+ctest --test-dir dist/native -C Release -R native-demo -V
+```
+
+O [exemplo](native/demo.mjs) coleta cinco amostras do próprio processo Node. A CPU e a memória variam por máquina. Os eventos HTTP e os logs são sintéticos, com resultados conhecidos para conferir o cálculo.
+
+| Campo do relatório | Resultado esperado |
+| --- | --- |
+| `http_ms` | p50 de 300 ms, p95 de 480 ms e p99 de 496 ms |
+| `http_failures` | 1 falha simulada em 5 requisições (20%) |
+| `logs` | 4 registros de informação e 1 aviso |
+
+Para imprimir apenas o JSON após compilar, execute `node native/demo.mjs` com Ninja ou Make. Com o gerador do Visual Studio, use `node native/demo.mjs dist/native/Release`.
 
 ## Escopo
 
@@ -54,28 +60,12 @@ O QA Forge é um ambiente prático para estudo e aplicação de técnicas modern
 
 ---
 
-## Matriz de Qualidade
-
-| Categoria | Ferramenta | Status |
-|-----------|------------|:------:|
-| API Testing | Playwright | OK |
-| UI Testing | Playwright | OK |
-| Security Testing | Playwright | OK |
-| Performance Testing | k6 | OK |
-| Vulnerability Scan | OWASP ZAP | OK |
-| Contract Testing | Pact | OK |
-| Test Reports | Playwright Report | OK |
-| Dashboards | Allure Report | OK |
-| CI/CD | GitHub Actions | OK |
-| Code Quality | ESLint + Prettier | OK |
-
----
-
 ## Stack Tecnológica
 
 | Categoria | Tecnologia |
 |-----------|------------|
-| Linguagem | TypeScript |
+| Linguagens | TypeScript, JavaScript, C17 e C++20 |
+| Compilação e testes nativos | CMake e CTest |
 | Testes | Playwright, k6, OWASP ZAP |
 | Contrato | Pact |
 | Qualidade de Código | ESLint, Prettier, NYC |
@@ -86,7 +76,7 @@ O QA Forge é um ambiente prático para estudo e aplicação de técnicas modern
 
 ## Evidências
 
-Resultados da execução completa da suíte de testes.
+Capturas de execuções anteriores. Consulte os workflows no topo para o estado atual.
 
 | Visão Geral | Testes de API |
 |-------------|---------------|
@@ -121,6 +111,8 @@ Após a execução dos testes, os seguintes relatórios são gerados:
 O [guia das ferramentas nativas](native/README.md) mostra como medir CPU e memória de um processo com C17 e analisar resultados do k6 e logs JSONL com C++20. Os testes de integração no Windows e Linux usam dados locais. O benchmark mede a vazão do analisador com amostras sintéticas.
 
 ## Comandos Principais
+
+Os comandos da suíte dependem de serviços externos. Confira os destinos e use apenas ambientes de teste autorizados.
 
 | Comando | Descrição |
 |---------|-----------|
