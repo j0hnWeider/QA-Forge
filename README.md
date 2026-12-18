@@ -116,6 +116,10 @@ Após a execução dos testes, os seguintes relatórios são gerados:
 
 ---
 
+## Monitoramento e análise nativa
+
+O [guia das ferramentas nativas](native/README.md) mostra como medir CPU e memória de um processo com C17 e analisar resultados do k6 e logs JSONL com C++20. Os testes de integração no Windows e Linux usam dados locais. O benchmark mede a vazão do analisador com amostras sintéticas.
+
 ## Comandos Principais
 
 | Comando | Descrição |
