@@ -24,4 +24,6 @@ if(BUILD_TESTING)
   find_program(NODE node REQUIRED)
   add_test(NAME native-tools COMMAND "${NODE}" "${CMAKE_CURRENT_SOURCE_DIR}/test.mjs"
     "$<TARGET_FILE:qa-monitor>" "$<TARGET_FILE:qa-analyze>")
+  add_test(NAME native-demo COMMAND "${NODE}" "${CMAKE_CURRENT_SOURCE_DIR}/demo.mjs"
+    "$<TARGET_FILE_DIR:qa-monitor>")
 endif()
