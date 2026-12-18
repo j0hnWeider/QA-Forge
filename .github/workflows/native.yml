@@ -1,0 +1,26 @@
+name: Native QA tools
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  native:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: cmake -S native -B dist/native -DCMAKE_BUILD_TYPE=Release
+      - run: cmake --build dist/native --config Release
+      - run: ctest --test-dir dist/native -C Release --output-on-failure
